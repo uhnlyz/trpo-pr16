@@ -31,10 +31,10 @@ try {
   await visible(page.getByRole('heading',{name:'Пасмурно'}));
   assert.equal(requests,1);
   await page.locator('select').selectOption('Казань');
-  await visible(page.getByText('Казань',{exact:true}));
+  await visible(page.locator('.panel .eyebrow').filter({hasText:'Казань'}));
   await page.waitForFunction(()=>document.querySelector('.temperature')?.textContent.includes('12.4'));
   await page.locator('select').selectOption('Москва');
-  await visible(page.getByText('Москва',{exact:true}));
+  await visible(page.locator('.panel .eyebrow').filter({hasText:'Москва'}));
   assert.equal(requests,2);
   await page.getByRole('button',{name:'В избранное',exact:true}).click();
   await visible(page.getByRole('button',{name:'Москва',exact:true}));
