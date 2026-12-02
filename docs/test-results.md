@@ -1,12 +1,16 @@
 # Проверки
-| Сценарий | Ожидается | Способ проверки |
+
+| Сценарий | Что должно быть | Результат |
 |---|---|---|
-| select_city | forecast_visible | Выбор города в offline-demo, ручная проверка; normalizeForecast в npm test |
-| api_error | error_message | Выключить сеть и обновить город; тест неверного ответа |
-| favorite_add | persisted | npm test (имитация Storage); перезагрузка браузера |
-| unknown_weather_code | fallback_label | npm test |
-| fresh | Нет запроса | npm test: 30 с |
-| expired | Новый запрос | npm test: 600 с |
-| manual_refresh | Новый запрос | npm test: принудительное обновление |
-| Быстрая смена города | Старый ответ не заменяет новый | Ручная проверка Network |
-Результаты браузерных сценариев и сборки не подтверждены до запуска с зависимостями.
+| select_city | Появляется прогноз | Chromium с тестовым ответом API |
+| api_error | Сообщение об ошибке | Chromium с HTTP 503 |
+| favorite_add | Город сохраняется | npm test и перезагрузка в Chromium |
+| unknown_weather_code | Подпись по умолчанию | npm test |
+| fresh | Нет нового запроса | npm test (30 с) и Chromium |
+| expired | Нужен новый запрос | npm test (600 с) |
+| manual_refresh | Новый запрос | npm test и Chromium |
+| Быстрая смена города | Старый ответ не заменяет новый | реализовано в коде, отдельный браузерный тест не проводился |
+| Offline-demo | Прогноз из JSON | Chromium |
+| Ошибка после успешной загрузки | Старый прогноз с пометкой | Chromium |
+
+Тесты и сборка прошли на коммите d4fb70a. Живой запрос к Open-Meteo отдельно не проверялся.
