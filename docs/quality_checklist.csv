@@ -1,0 +1,7 @@
+check;status
+Production build;требуется проверка
+No console errors;требуется проверка
+No duplicated request while cache fresh;реализовано, npm test и Network
+Offline mock works;реализовано, ручная проверка
+Favorites persist;реализовано, npm test и перезагрузка
+Tests pass;требуется запуск
