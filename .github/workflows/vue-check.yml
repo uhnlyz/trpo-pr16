@@ -1,0 +1,26 @@
+name: Vue checks
+on: [push, pull_request]
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install
+      - run: npm test
+      - run: npm run build
+      - run: npm install --no-save playwright@1.52.0
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/smoke.js
+      - name: Tag verified version
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        run: |
+          git fetch --tags
+          if ! git rev-parse v1.0.0 >/dev/null 2>&1; then
+            git tag v1.0.0
+            git push origin v1.0.0
+          fi
